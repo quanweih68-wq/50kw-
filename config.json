@@ -1,0 +1,350 @@
+{
+  "version": "1.0.0",
+  "db_version": 1,
+  "application": {
+    "name": "储能管理系统",
+    "language": "zh_CN",
+    "theme": "dark_industrial",
+    "autoStart": false,
+    "updateInterval": 2000,
+    "dataSaveInterval": 10
+  },
+  "database": {
+    "type": "sqlite",
+    "path": "${AppData}/stored_energy.db",
+    "backupEnabled": true,
+    "backupInterval": 86400,
+    "maxRecords": 1000000
+  },
+  "communication": {
+    "modbusTcp": {
+      "enabled": false,
+      "host": "127.0.0.1",
+      "port": 502,
+      "slaveId": 1,
+      "timeout": 3000,
+      "reconnectInterval": 5000
+    },
+    "modbusRtu": {
+      "enabled": false,
+      "portName": "COM3",
+      "baudRate": 9600,
+      "dataBits": 8,
+      "parity": "None",
+      "stopBits": 1,
+      "slaveId": 1,
+      "timeout": 1000
+    },
+    "rs232": {
+      "enabled": false,
+      "portName": "COM1",
+      "baudRate": 115200,
+      "dataBits": 8,
+      "parity": "None",
+      "stopBits": 1,
+      "flowControl": "None"
+    },
+    "serialServer": {
+      "enabled": false,
+      "host": "127.0.0.1",
+      "port": 8001,
+      "timeout": 3000,
+      "headerBytes": "AABB",
+      "footerBytes": "55",
+      "hasFooter": true,
+      "addressOffset": 2,
+      "addressLength": 1,
+      "checksumType": 1,
+      "minFrameLength": 8
+    },
+    "serialServerServer": {
+      "enabled": true,
+      "listenMode": "multi",
+      "ports": [4000, 4001],
+      "timeout": 2000,
+      "portProtocolMapping": {
+        "4000": "pcs_p16",
+        "4001": "custom"
+      },
+      "headerBytes": "AABB",
+      "footerBytes": "55",
+      "hasFooter": true,
+      "addressOffset": 2,
+      "addressLength": 1,
+      "checksumType": 1,
+      "minFrameLength": 8
+    }
+  },
+  "factories": {
+    "pcs_adapter_factory": {
+      "polling": {
+        "enabled": true,
+        "defaultInterval": 2000,
+        "heartbeatInterval": 5000,
+        "heartbeatTimeout": 2000,
+        "deviceIntervals": {}
+      },
+      "automationTasks": [
+        {
+          "id": "heartbeat",
+          "type": "HeartbeatCheck",
+          "interval": 30000,
+          "enabled": false
+        }
+      ]
+    },
+    "custom_adapter_factory": {
+      "polling": {
+        "enabled": false
+      }
+    }
+  },
+  "devices": [
+    {
+      "id": 1,
+      "name": "设备1",
+      "type": "PCS",
+      "protocol": "PCS_P16",
+      "modbusUnitId": -1,
+      "ratedPower": 3000,
+      "dataMerge": {
+        "fields": {
+          "gridVoltage": {
+            "source": "pcs_p16",
+            "field": "gridVoltageR"
+          },
+          "gridCurrent": {
+            "source": "pcs_p16",
+            "field": "gridCurrentR"
+          },
+          "batteryVoltage": {
+            "source": "pcs_p16",
+            "field": "pBatteryVoltage"
+          },
+          "soc": {
+            "source": "pcs_p16",
+            "field": "batteryCapacity"
+          },
+          "voltageA": {
+            "source": "custom",
+            "field": "voltageA"
+          },
+          "currentA": {
+            "source": "custom",
+            "field": "currentA"
+          }
+        }
+      },
+      "registers": {}
+    },
+    {
+      "id": 3,
+      "name": "设备2",
+      "type": "Custom",
+      "protocol": "Custom",
+      "modbusUnitId": 3,
+      "dataMerge": {
+        "fields": {}
+      },
+      "registers": {
+        "voltageA": {
+          "address": 0,
+          "type": "float",
+          "scale": 1,
+          "unit": "V"
+        },
+        "voltageB": {
+          "address": 2,
+          "type": "float",
+          "scale": 1,
+          "unit": "V"
+        },
+        "voltageC": {
+          "address": 4,
+          "type": "float",
+          "scale": 1,
+          "unit": "V"
+        },
+        "currentA": {
+          "address": 6,
+          "type": "float",
+          "scale": 1,
+          "unit": "A"
+        },
+        "currentB": {
+          "address": 8,
+          "type": "float",
+          "scale": 1,
+          "unit": "A"
+        },
+        "currentC": {
+          "address": 10,
+          "type": "float",
+          "scale": 1,
+          "unit": "A"
+        },
+        "currentN": {
+          "address": 12,
+          "type": "float",
+          "scale": 1,
+          "unit": "A"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "设备3",
+      "type": "Custom",
+      "protocol": "Custom",
+      "modbusUnitId": 4,
+      "dataMerge": {
+        "fields": {}
+      },
+      "registers": {
+        "voltageA": {
+          "address": 0,
+          "type": "float",
+          "scale": 1,
+          "unit": "V"
+        },
+        "voltageB": {
+          "address": 2,
+          "type": "float",
+          "scale": 1,
+          "unit": "V"
+        },
+        "voltageC": {
+          "address": 4,
+          "type": "float",
+          "scale": 1,
+          "unit": "V"
+        },
+        "currentA": {
+          "address": 6,
+          "type": "float",
+          "scale": 1,
+          "unit": "A"
+        },
+        "currentB": {
+          "address": 8,
+          "type": "float",
+          "scale": 1,
+          "unit": "A"
+        },
+        "currentC": {
+          "address": 10,
+          "type": "float",
+          "scale": 1,
+          "unit": "A"
+        },
+         "currentN": {
+          "address": 12,
+          "type": "float",
+          "scale": 1,
+          "unit": "A"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "设备4",
+      "type": "Custom",
+      "protocol": "Custom",
+      "modbusUnitId": 5,
+      "dataMerge": {
+        "fields": {}
+      },
+      "registers": {
+        "voltageA": {
+          "address": 0,
+          "type": "float",
+          "scale": 1,
+          "unit": "V"
+        },
+        "voltageB": {
+          "address": 2,
+          "type": "float",
+          "scale": 1,
+          "unit": "V"
+        },
+        "voltageC": {
+          "address": 4,
+          "type": "float",
+          "scale": 1,
+          "unit": "V"
+        },
+        "currentA": {
+          "address": 6,
+          "type": "float",
+          "scale": 1,
+          "unit": "A"
+        },
+        "currentB": {
+          "address": 8,
+          "type": "float",
+          "scale": 1,
+          "unit": "A"
+        },
+        "currentC": {
+          "address": 10,
+          "type": "float",
+          "scale": 1, 
+          "unit": "A"
+        },
+         "currentN": {
+          "address": 12,
+          "type": "float",
+          "scale": 1,
+          "unit": "A"
+        }
+      }
+    }
+  ],
+  "ui": {
+    "pcsMacAddresses": [
+      "192.168.1.253:1030", "192.168.1.253:1031", "192.168.1.253:1032",
+      "192.168.1.253:1033", "192.168.1.253:1034", "192.168.1.253:1035",
+      "192.168.1.253:1036", "192.168.1.253:1037", "192.168.1.253:1038"
+    ],
+    "pcsGroups": [
+      [1030, 1031, 1032],
+      [1033, 1034, 1035],
+      [1036, 1037, 1038]
+    ],
+    "collectorCount": 0
+  },
+  "alarms": {
+    "voltageHigh": 280.0,
+    "voltageLow": 175.0,
+    "currentHigh": 1500.0,
+    "temperatureHigh": 50.0,
+    "frequencyDeviation": 0.5
+  },
+  "logging": {
+    "level": "Debug",
+    "fileEnabled": true,
+    "filePath": "${AppData}/logs/stored_energy.log",
+    "maxFileSize": 10485760,
+    "maxFiles": 5
+  },
+  "voltageRegulation": {
+    "enabled": false,
+    "checkIntervalMs": 5000,
+    "modeSwitchCooldownMs": 600000,
+    "voltageDeadband": 2.0,
+    "qualificationRange": {
+      "nominalVoltage": 220,
+      "upperLimit": 235.4,
+      "lowerLimit": 198.0
+    },
+    "unbalanceThreshold": 5.0,
+    "gpmpStepRatio": 0.5,
+    "mchgcStepRatio": 0.3,
+    "maxGpmp": 5500,
+    "maxMchgc": 120,
+    "battery": {
+      "dischargeLowerLimit": 20,
+      "chargeUpperLimit": 95
+    }
+  }
+}

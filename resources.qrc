@@ -1,0 +1,18 @@
+<RCC>
+    <qresource prefix="/svg">
+        <file alias="fullscreen">SVG/fullscreen.svg</file>
+        <file alias="shrink">SVG/shrink.svg</file>
+        <file alias="user">SVG/user_icon.svg</file>
+        <file alias="nav_overview">SVG/nav_overview.svg</file>
+        <file alias="nav_detection">SVG/nav_detection.svg</file>
+        <file alias="nav_realtime">SVG/nav_realtime.svg</file>
+        <file alias="nav_history">SVG/nav_history.svg</file>
+        <file alias="nav_settings">SVG/nav_settings.svg</file>
+        <file alias="nav_energy">SVG/nav_energy.svg</file>
+        <file alias="nav_metadata">SVG/nav_metadata.svg</file>
+        <file alias="arrow_right">SVG/arrow_right.svg</file>
+        <file alias="arrow_down">SVG/arrow_down.svg</file>
+        <file alias="emergency_stop">SVG/emergency_stop.svg</file>
+        <file alias="warning_sign">SVG/warning_sign.svg</file>
+    </qresource>
+</RCC>

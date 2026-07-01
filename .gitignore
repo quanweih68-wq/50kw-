@@ -1,0 +1,13 @@
+build/
+.git/
+.claude/
+.qtcreator/
+.pytest_cache/
+.codegraph/
+.qmake.stash
+*.pro.user*
+Makefile
+Makefile.*
+*.stackdump
+__pycache__/
+*.pyc
